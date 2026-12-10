@@ -7,6 +7,7 @@
     "sync": "./scripts/sync-skills && ./scripts/sync-extensions",
     "sync:apply": "./scripts/sync-skills --apply && ./scripts/sync-extensions --apply",
     "sync:skills": "./scripts/sync-skills",
-    "sync:extensions": "./scripts/sync-extensions"
+    "sync:extensions": "./scripts/sync-extensions",
+    "test": "zsh -f tests/starship-one-line.test.zsh"
   }
 }

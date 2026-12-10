@@ -1,0 +1,156 @@
+command_timeout = 5000
+# The pill line never wraps: ~/.config/starship/one-line.zsh fits it to the
+# terminal width, like agent-statusline does.
+#   \u001f marks the edge of each pill. Pills are in priority order, highest
+#           first, so the rightmost pill is the first to lose space.
+#   \u001e splits a two-tone pill as LEFT\u001eCAP\u001eRIGHT. Full form is
+#           LEFT+RIGHT. Collapsed form is LEFT+CAP: the left half, closed with
+#           its own cap.
+# When the line is too wide, right halves are hidden first, from the right;
+# whole pills are dropped only if the line still doesn't fit.
+format = """
+$hostname\
+\u001f\
+$directory\
+${custom.dir_end}\
+\u001f\
+${custom.readonly_end}\
+\u001f\
+([](fg:#9ece6a)$git_branch$git_status\u001e[](fg:#9ece6a) \u001e[](fg:#9ece6a bg:#699c3a)$git_commit[](fg:#699c3a) )\
+\u001f\
+${custom.lang}\
+\u001f\
+[](#bb9af7)\
+$time\
+\u001e[](fg:#bb9af7) \u001e[](fg:#bb9af7 bg:#9d7cd8)\
+${custom.cmd_duration}\
+\u001f\
+${custom.sudo_active}\
+\u001f\
+$status\
+\n$character"""
+# Animal prompt char (per-session random): use \n${custom.character} instead.
+
+[hostname]
+ssh_only = true
+ssh_symbol = "󰟀"
+style = "fg:#222436 bg:#ff9e64"
+format = "[](fg:#ff9e64)[ $ssh_symbol $hostname [](fg:#ff9e64)]($style) "
+
+[character]
+disabled = false
+success_symbol = '[%](bold fg:#9ece6a)'
+error_symbol = '[%](bold fg:#f7768e)'
+vimcmd_symbol = '[%](bold fg:#9ece6a)'
+vimcmd_replace_one_symbol = '[%](bold fg:#bb9af7)'
+vimcmd_replace_symbol = '[%](bold fg:#bb9af7)'
+vimcmd_visual_symbol = '[%](bold fg:#e0af68)'
+
+# Per-session random animal prompt char (see ~/.config/starship/animal.sh).
+# To re-enable: set the format line to `\n${custom.character}`, comment out the
+# [character] block above, and uncomment this module.
+# [custom.character]
+# command = "/Users/caiogondim/.config/starship/animal.sh"
+# when = "true"
+# format = '[$output ](bold fg:#9ece6a)'
+
+[directory]
+style = "fg:#1a1b26 bg:#769ff0"
+format = "[[](fg:#769ff0) 󰉖 $path ]($style)"
+truncation_length = 2
+truncation_symbol = "…/"
+truncate_to_repo = false
+fish_style_pwd_dir_length = 1
+
+[git_branch]
+symbol = ""
+style = "bg:#9ece6a"
+format = '[[ $symbol $branch ](fg:#1a1b26 bg:#9ece6a)]($style)'
+
+[git_status]
+style = "bg:#9ece6a"
+format = '[[($all_status$ahead_behind )](fg:#1a1b26 bg:#9ece6a)]($style)'
+
+[nodejs]
+disabled = true
+style = "fg:#1a1b26 bg:#e0af68"
+format = '[ ($version) ]($style)'
+
+[rust]
+disabled = true
+style = "fg:#1a1b26 bg:#e0af68"
+format = '[](#e0af68)[  ($version) ]($style)[](fg:#e0af68) '
+
+[golang]
+disabled = true
+style = "fg:#1a1b26 bg:#e0af68"
+format = '[](#e0af68)[  ($version) ]($style)[](fg:#e0af68) '
+
+[php]
+disabled = true
+style = "fg:#1a1b26 bg:#e0af68"
+format = '[](#e0af68)[  ($version) ]($style)[](fg:#e0af68) '
+
+[swift]
+disabled = true
+symbol = ""
+style = "fg:#1a1b26 bg:#e0af68"
+format = '[](#e0af68)[  ($version) ]($style)[](fg:#e0af68) '
+
+[time]
+disabled = false
+time_format = "%R"
+style = "fg:#1a1b26 bg:#bb9af7"
+format = '[  $time ]($style)'
+
+[cmd_duration]
+disabled = true
+
+[custom.cmd_duration]
+command = 'ms=${STARSHIP_DURATION%%.*}; ms=${ms:-0}; if [ "$ms" -ge 60000 ]; then printf "%dm %ds %dms" $((ms/60000)) $(((ms%60000)/1000)) $((ms%1000)); elif [ "$ms" -ge 1000 ]; then printf "%ds %dms" $((ms/1000)) $((ms%1000)); else printf "%dms" $ms; fi'
+when = "true"
+style = "fg:#1a1b26 bg:#9d7cd8"
+format = '[ 󱦟 $output ]($style)[](fg:#9d7cd8) '
+
+[status]
+disabled = false
+symbol = "⚠"
+style = "fg:#1a1b26 bg:#f7768e"
+format = '[](fg:#f7768e)[ $symbol $status ]($style)[](fg:#f7768e) '
+
+[custom.dir_end]
+command = "true"
+when = "true"
+format = '[](fg:#769ff0) '
+
+[custom.lang]
+command = "/Users/caiogondim/.config/starship/lang.sh"
+when = "test -f Cargo.toml || test -f go.mod || test -f composer.json || test -f Package.swift || test -f package.json || test -f .nvmrc || test -f .node-version || test -d node_modules"
+format = '[](#73daca)[ $output ](fg:#1a1b26 bg:#73daca)[](fg:#73daca) '
+
+[git_commit]
+only_detached = false
+tag_disabled = true
+style = "fg:#1a1b26 bg:#699c3a"
+format = '[ $hash ]($style)'
+
+[custom.readonly_end]
+command = "true"
+when = "! git rev-parse --git-dir > /dev/null 2>&1 && ! test -w ."
+style = "fg:#1a1b26 bg:#ff9e64"
+format = '[](fg:#ff9e64)[ 󰌾 readonly ]($style)[](fg:#ff9e64) '
+
+[sudo]
+disabled = true
+
+[custom.sudo_active]
+command = "true"
+when = "sudo -n true 2>/dev/null"
+style = "fg:#1a1b26 bg:#c678dd"
+format = '[](fg:#c678dd)[ ♚ sudo ]($style)[](fg:#c678dd) '
+
+[custom.sudo_inactive]
+command = "true"
+when = "! sudo -n true 2>/dev/null"
+style = "fg:#c0caf5 bg:#414868"
+format = '[](fg:#414868)[ ♟ ]($style)[](fg:#414868) '

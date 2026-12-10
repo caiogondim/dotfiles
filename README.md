@@ -18,6 +18,24 @@ The global Claude Code instructions live in `claude/CLAUDE.md`. Link the file to
 ln -s "$PWD/claude/CLAUDE.md" ~/.claude/CLAUDE.md
 ```
 
+## Starship
+
+The [starship](https://starship.rs) prompt theme lives in `config/starship.toml`, with its helper scripts in `config/starship/`. Link both to their place in `~/.config`:
+
+```sh
+ln -s "$PWD/config/starship.toml" ~/.config/starship.toml
+ln -s "$PWD/config/starship" ~/.config/starship
+```
+
+Then load it in `~/.zshrc`. Source `one-line.zsh` after `starship init`, since it wraps the prompt that init sets:
+
+```sh
+eval "$(starship init zsh)"
+source ~/.config/starship/one-line.zsh
+```
+
+`one-line.zsh` keeps the pill line on one terminal line: when it is too wide, right halves of two-tone pills are hidden first, from the right, then whole pills are dropped from the right. Run its tests with `node --run test`.
+
 ## Credits
 
 That project is highly inspired in those ones:
